@@ -1,0 +1,44 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Email System</title>
+</head>
+<body>
+<h2>আপনার ইমেল দিন</h2>
+<input type="email" id="email" placeholder="আপনার ইমেল দিন">
+<button onclick="submitEmail()">Submit</button>
+
+<p id="msg"></p>
+
+<h2>Login</h2>
+<input type="password" id="pass" placeholder="Password">
+<button onclick="login()">Login</button>
+
+<script>
+function submitEmail() {
+  fetch("https://script.google.com/macros/s/AKfycbxjbduFz-2x-ScaAeDIBVmAb_S_Nt-0tEOoHxtvg_mn7_pRPGDGFFnxiQy8BJH7WPU/exec", {
+    method: "POST",
+    body: JSON.stringify({
+      email: document.getElementById("email").value
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("msg").innerText =
+      "Payment চেক করার পরে আপনার ইমেলে পাসওয়ার্ড পাঠানো হবে";
+  });
+}
+
+function login() {
+  const p = document.getElementById("pass").value;
+  if (p === "SIAM 2025") {
+    document.body.innerHTML = "<h1>Welcome Premium User</h1>";
+  } else {
+    alert("Wrong password");
+  }
+}
+</script>
+</body>
+</html>
